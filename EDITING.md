@@ -12,7 +12,8 @@ Sign in with GitHub. Save, and the site updates itself in about 30 seconds.
 
 | In the CMS sidebar | What it controls |
 |---|---|
-| **Page wording → Homepage** | The front page |
+| **Page wording → Homepage** | The front page, built from sections (see below) |
+| **Site design** | Fonts, colours, text size, spacing and page width, for the whole site |
 | **Page wording → For schools page** | Including the founding-schools offer and its number |
 | **Page wording → Become a mentor page** | Including your founder statement |
 | **Page wording → Left school? page** | The alumni signup page |
@@ -22,6 +23,28 @@ Sign in with GitHub. Save, and the site updates itself in about 30 seconds.
 | **Documents → Privacy notice** | ⚠️ Legal — see below |
 | **Ways in / Paying for it / Careers** | The guide pages |
 | **Industry descriptions** | Blurbs schools see in the directory |
+
+---
+
+## The homepage: sections you control
+
+The homepage is a list of sections. Open **Page wording → Homepage** and the page shows beside the form as you type.
+
+- **Move one:** drag it by the two short lines at its top edge
+- **Hide one:** open it and switch on *Hide this section*. It stays in the CMS and comes off the site
+- **Delete one:** the × in its corner
+- **Add one:** *Add section*, then pick a kind: opening headline, text, cards, quote, picture, numbers, or buttons
+- **Change how it looks:** open *Look* at the bottom of the section for text size, left or centre, plain or tinted, and how many columns
+
+Every box is optional. Leave one empty and it leaves no gap.
+
+The other pages still have fixed boxes.
+
+## Site design
+
+**Site design** changes the whole site at once: light or dark, two colours, the heading and text fonts, text size, heading size, spacing, page width and corners. The preview shows it on the homepage before you save.
+
+Pick any colour you like. Where it would be too pale to read, buttons and links use a darker version of it. The logo is a picture, so it stays green.
 
 ---
 

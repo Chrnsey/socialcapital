@@ -9,8 +9,11 @@ developer. Nothing here needs you to write code.
 
 | Folder / file | What it is |
 |---|---|
-| `index.html` etc. | The four web pages. The design lives inside these. |
+| `index.html` etc. | The web pages. `index.html` is drawn from its sections by the build. |
 | `content/*.json` | **The words on the pages.** This is what the CMS edits. |
+| `content/design.json` | Fonts, colours and spacing, set in the CMS under Site design. |
+| `css/site.css` | How everything looks before Site design is applied. |
+| `build.mjs` | Runs on every deploy and puts the words and design into the pages. |
 | `js/` | The code that makes forms, login and the directory work. |
 | `js/config.js` | Your Supabase keys. |
 | `supabase/schema.sql` | The database setup. Already run — you shouldn't need it again. |
@@ -37,10 +40,10 @@ login won't.
 ## Setup checklist
 
 - [x] **Supabase** — project created, database set up
-- [ ] **GitHub** — account + a repository named `socialcapital`
-- [ ] **Netlify** — connected to that repository
-- [ ] **Decap CMS** — GitHub login enabled so you can edit text
-- [ ] **Email sending** — proper email provider (see warning below)
+- [x] **GitHub** — repository `Chrnsey/socialcapital`
+- [x] **Cloudflare Pages** — connected to that repository
+- [x] **Decap CMS** — GitHub login enabled so you can edit text
+- [x] **Email sending** — Resend
 
 ---
 

@@ -91,15 +91,29 @@
         if (!session) return;
 
         window.SC.client.rpc("is_approved_school").then(function (check) {
-          if (check.error || check.data !== true) {
-            // Signed in, but this email is not on the approved list.
-            window.SC.client.auth.signOut();
+          // The check itself failed - a dropped connection, usually. That says
+          // nothing about who this is, so do not sign them out over it.
+          if (check.error) {
+            showScreen("login");
+            setLoginStatus("Couldn't load this just now. Please refresh.", "error");
+            return;
+          }
+
+          if (check.data !== true) {
+            window.SC.role().then(function (role) {
+              // A member or an admin looking at the schools page. Leave them
+              // signed in and let them read it.
+              if (role) return;
+
+              // Signed in, but not on any list.
+              window.SC.client.auth.signOut();
             showScreen("login");
             setLoginStatus(
               "That email isn't registered yet. If your school has applied, " +
               "we may still be reviewing it — or register below.",
               "error"
             );
+            });
             return;
           }
 

@@ -17,6 +17,23 @@
       : null
   };
 
+  // Which list is the signed-in person on? Resolves to "admin", "school",
+  // "member", "" for none of them, or "unknown" if any question went
+  // unanswered. Only "" is a reason to sign anybody out.
+  window.SC.role = function () {
+    var asked = [["admin", "is_admin"], ["school", "is_approved_school"], ["member", "is_approved_member"]];
+    return Promise.all(asked.map(function (q) {
+      return window.SC.client.rpc(q[1]).then(
+        function (r) { return r.error ? null : r.data === true; },
+        function () { return null; }
+      );
+    })).then(function (answers) {
+      var yes = answers.indexOf(true);
+      if (yes !== -1) return asked[yes][0];
+      return answers.indexOf(null) !== -1 ? "unknown" : "";
+    });
+  };
+
   if (!ready) {
     console.warn(
       "[Social Capital] Supabase keys not set yet — see js/config.js. " +

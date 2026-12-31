@@ -38,6 +38,8 @@ runs as the Cloudflare build command.
 | | |
 |---|---|
 | Copy | `content/*.json` (per-page fields), `content/pages/*.md` (About, Terms, Privacy, Safeguarding) |
+| Homepage | `content/index.json` is a list of sections, drawn by `js/sections.js` in both the build and the CMS preview |
+| Site design | `content/design.json`, set in the CMS, turned into `css/design.css` by `js/design.js`. It overrides the tokens in site.css |
 | Styles | `css/site.css` — one file, tokens in the `:root` block at the top |
 | Nav and footer | `partials/` — the only copies, injected by build.mjs |
 | Database | `supabase/*.sql`, run by hand in the Supabase SQL editor |

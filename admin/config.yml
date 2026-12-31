@@ -34,56 +34,194 @@ collections:
         file: "content/index.json"
         format: json
         fields:
-          - name: hero
-            label: "Opening section"
-            widget: object
-            fields:
-              - { name: title, label: "Big headline", widget: string }
-              - { name: body, label: "Paragraph underneath", widget: text }
-              - { name: cta_primary, label: "Green button text", widget: string }
-          - name: values
-            label: "The three short points"
-            widget: object
-            fields:
-              - name: items
-                label: "Points"
-                label_singular: "point"
-                widget: list
-                summary: "{{fields.title}}"
+          - name: sections
+            label: "Sections, top to bottom (drag to reorder)"
+            label_singular: "section"
+            widget: list
+            collapsed: true
+            types:
+              - name: opening
+                label: "Opening headline"
+                widget: object
+                summary: "Opening: {{fields.title}}"
                 fields:
-                  - { name: title, label: "Heading", widget: string }
-                  - { name: body, label: "Text", widget: text }
-          - name: teasers
-            label: "The three cards"
-            widget: object
-            fields:
-              - { name: tag, label: "Small grey label", widget: string }
-              - { name: title, label: "Section heading", widget: string }
-              - { name: body, label: "Intro paragraph", widget: text }
-              - { name: note, label: "Note under the cards", widget: string }
-              - name: items
-                label: "Cards"
-                label_singular: "card"
-                widget: list
-                summary: "{{fields.name}}"
+                  - { name: hidden, label: "Hide this section (keeps it here, takes it off the site)", widget: boolean, required: false, default: false }
+                  - { name: kicker, label: "Small line above the headline", widget: string, required: false }
+                  - { name: title, label: "Big headline", widget: string, required: false }
+                  - { name: body, label: "Text underneath", widget: markdown, required: false, minimal: true, modes: ["rich_text"], buttons: ["bold", "italic", "link", "bulleted-list"], editor_components: [] }
+                  - name: buttons
+                    label: "Buttons"
+                    label_singular: "button"
+                    widget: list
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { name: label, label: "Words on the button", widget: string }
+                      - { name: page, label: "Goes to", widget: select, required: false, options: [{ label: "Further down this page", value: "#more" }, { label: "Your options", value: "/guides.html" }, { label: "Mentors", value: "/mentors.html" }, { label: "Schools", value: "/schools.html" }, { label: "Join", value: "/members.html" }, { label: "About", value: "/about.html" }, { label: "For businesses", value: "/businesses.html" }, { label: "Sign in", value: "/signin.html" }] }
+                      - { name: url, label: "Or a web address (used instead of the page above)", widget: string, required: false }
+                      - { name: style, label: "Style", widget: select, default: "main", options: [{ label: "Green button", value: "main" }, { label: "Plain link", value: "quiet" }] }
+                  - name: look
+                    label: "Look (size, position, background)"
+                    widget: object
+                    collapsed: true
+                    required: false
+                    fields:
+                      - { name: text_size, label: "Text size", widget: select, required: false, default: "normal", options: [{ label: "Small", value: "small" }, { label: "Normal", value: "normal" }, { label: "Large", value: "large" }] }
+                      - { name: position, label: "Text position", widget: select, required: false, default: "left", options: [{ label: "Left", value: "left" }, { label: "Centre", value: "centre" }] }
+                      - { name: background, label: "Background", widget: select, required: false, default: "plain", options: [{ label: "Plain", value: "plain" }, { label: "Tinted", value: "tinted" }] }
+              - name: text
+                label: "Text"
+                widget: object
+                summary: "Text: {{fields.title}}"
                 fields:
-                  - { name: marker, label: "Text in the circle (1-2 characters)", widget: string }
-                  - { name: name, label: "Card heading", widget: string }
-                  - { name: role, label: "Small grey line", widget: string }
-                  - { name: quote, label: "Quote", widget: text }
-          - name: industries
-            label: "Industries section"
-            widget: object
-            fields:
-              - { name: tag, label: "Small grey label", widget: string }
-              - { name: title, label: "Heading", widget: string }
-              - { name: body, label: "Paragraph (<strong> makes text bold - leave the tags in)", widget: text }
-          - name: cta
-            label: "Green box at the bottom"
-            widget: object
-            fields:
-              - { name: title, label: "Heading", widget: string }
-              - { name: body, label: "Paragraph", widget: text }
+                  - { name: hidden, label: "Hide this section (keeps it here, takes it off the site)", widget: boolean, required: false, default: false }
+                  - { name: tag, label: "Small label above the heading", widget: string, required: false }
+                  - { name: title, label: "Heading", widget: string, required: false }
+                  - { name: body, label: "Text", widget: markdown, required: false, minimal: true, modes: ["rich_text"], buttons: ["bold", "italic", "link", "bulleted-list"], editor_components: [] }
+                  - name: buttons
+                    label: "Buttons"
+                    label_singular: "button"
+                    widget: list
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { name: label, label: "Words on the button", widget: string }
+                      - { name: page, label: "Goes to", widget: select, required: false, options: [{ label: "Further down this page", value: "#more" }, { label: "Your options", value: "/guides.html" }, { label: "Mentors", value: "/mentors.html" }, { label: "Schools", value: "/schools.html" }, { label: "Join", value: "/members.html" }, { label: "About", value: "/about.html" }, { label: "For businesses", value: "/businesses.html" }, { label: "Sign in", value: "/signin.html" }] }
+                      - { name: url, label: "Or a web address (used instead of the page above)", widget: string, required: false }
+                      - { name: style, label: "Style", widget: select, default: "main", options: [{ label: "Green button", value: "main" }, { label: "Plain link", value: "quiet" }] }
+                  - name: look
+                    label: "Look (size, position, background)"
+                    widget: object
+                    collapsed: true
+                    required: false
+                    fields:
+                      - { name: text_size, label: "Text size", widget: select, required: false, default: "normal", options: [{ label: "Small", value: "small" }, { label: "Normal", value: "normal" }, { label: "Large", value: "large" }] }
+                      - { name: position, label: "Text position", widget: select, required: false, default: "left", options: [{ label: "Left", value: "left" }, { label: "Centre", value: "centre" }] }
+                      - { name: background, label: "Background", widget: select, required: false, default: "plain", options: [{ label: "Plain", value: "plain" }, { label: "Tinted", value: "tinted" }] }
+              - name: cards
+                label: "Cards or short points"
+                widget: object
+                summary: "Cards: {{fields.title}}"
+                fields:
+                  - { name: hidden, label: "Hide this section (keeps it here, takes it off the site)", widget: boolean, required: false, default: false }
+                  - { name: tag, label: "Small label above the heading", widget: string, required: false }
+                  - { name: title, label: "Heading", widget: string, required: false }
+                  - { name: body, label: "Intro text", widget: markdown, required: false, minimal: true, modes: ["rich_text"], buttons: ["bold", "italic", "link", "bulleted-list"], editor_components: [] }
+                  - { name: card_style, label: "Card style", widget: select, default: "plain", options: [{ label: "No box", value: "plain" }, { label: "Boxed", value: "boxed" }, { label: "Boxed, text set as a quote", value: "quotes" }] }
+                  - name: items
+                    label: "Cards"
+                    label_singular: "card"
+                    widget: list
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.title}}"
+                    fields:
+                      - { name: marker, label: "Text in the circle, 1-2 characters (boxed styles only)", widget: string, required: false }
+                      - { name: icon, label: "Icon", widget: select, required: false, options: ["people", "talks", "lasting", "invite", "routes", "funding", "careers", "education", "technology", "healthcare", "law", "finance", "trades", "media", "engineering", "public_sector"] }
+                      - { name: title, label: "Card heading", widget: string, required: false }
+                      - { name: subtitle, label: "Small grey line", widget: string, required: false }
+                      - { name: body, label: "Text", widget: markdown, required: false, minimal: true, modes: ["rich_text"], buttons: ["bold", "italic", "link", "bulleted-list"], editor_components: [] }
+                  - { name: note, label: "Note under the cards", widget: string, required: false }
+                  - name: look
+                    label: "Look (size, position, background, columns)"
+                    widget: object
+                    collapsed: true
+                    required: false
+                    fields:
+                      - { name: text_size, label: "Text size", widget: select, required: false, default: "normal", options: [{ label: "Small", value: "small" }, { label: "Normal", value: "normal" }, { label: "Large", value: "large" }] }
+                      - { name: position, label: "Text position", widget: select, required: false, default: "left", options: [{ label: "Left", value: "left" }, { label: "Centre", value: "centre" }] }
+                      - { name: background, label: "Background", widget: select, required: false, default: "plain", options: [{ label: "Plain", value: "plain" }, { label: "Tinted", value: "tinted" }] }
+                      - { name: columns, label: "Columns (always one on a phone)", widget: select, required: false, default: "3", options: ["1", "2", "3"] }
+              - name: quote
+                label: "Quote"
+                widget: object
+                summary: "Quote"
+                fields:
+                  - { name: hidden, label: "Hide this section (keeps it here, takes it off the site)", widget: boolean, required: false, default: false }
+                  - { name: body, label: "The quote (real people only)", widget: markdown, required: false, minimal: true, modes: ["rich_text"], buttons: ["bold", "italic", "link", "bulleted-list"], editor_components: [] }
+                  - { name: attribution, label: "Who said it", widget: string, required: false }
+                  - name: look
+                    label: "Look (size, position, background)"
+                    widget: object
+                    collapsed: true
+                    required: false
+                    fields:
+                      - { name: text_size, label: "Text size", widget: select, required: false, default: "normal", options: [{ label: "Small", value: "small" }, { label: "Normal", value: "normal" }, { label: "Large", value: "large" }] }
+                      - { name: position, label: "Text position", widget: select, required: false, default: "left", options: [{ label: "Left", value: "left" }, { label: "Centre", value: "centre" }] }
+                      - { name: background, label: "Background", widget: select, required: false, default: "plain", options: [{ label: "Plain", value: "plain" }, { label: "Tinted", value: "tinted" }] }
+              - name: image
+                label: "Picture"
+                widget: object
+                summary: "Picture: {{fields.alt}}"
+                fields:
+                  - { name: hidden, label: "Hide this section (keeps it here, takes it off the site)", widget: boolean, required: false, default: false }
+                  - { name: image, label: "Picture", widget: image, required: false }
+                  - { name: alt, label: "What the picture shows (read out to blind visitors)", widget: string, required: false }
+                  - { name: caption, label: "Caption", widget: string, required: false }
+                  - name: look
+                    label: "Look (size, position, background)"
+                    widget: object
+                    collapsed: true
+                    required: false
+                    fields:
+                      - { name: text_size, label: "Text size", widget: select, required: false, default: "normal", options: [{ label: "Small", value: "small" }, { label: "Normal", value: "normal" }, { label: "Large", value: "large" }] }
+                      - { name: position, label: "Text position", widget: select, required: false, default: "left", options: [{ label: "Left", value: "left" }, { label: "Centre", value: "centre" }] }
+                      - { name: background, label: "Background", widget: select, required: false, default: "plain", options: [{ label: "Plain", value: "plain" }, { label: "Tinted", value: "tinted" }] }
+              - name: facts
+                label: "Numbers or facts"
+                widget: object
+                summary: "Facts"
+                fields:
+                  - { name: hidden, label: "Hide this section (keeps it here, takes it off the site)", widget: boolean, required: false, default: false }
+                  - name: items
+                    label: "Facts"
+                    label_singular: "fact"
+                    widget: list
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.figure}} {{fields.label}}"
+                    fields:
+                      - { name: figure, label: "Number or short fact", widget: string, required: false }
+                      - { name: label, label: "What it means", widget: string, required: false }
+                  - name: look
+                    label: "Look (size, position, background, columns)"
+                    widget: object
+                    collapsed: true
+                    required: false
+                    fields:
+                      - { name: text_size, label: "Text size", widget: select, required: false, default: "normal", options: [{ label: "Small", value: "small" }, { label: "Normal", value: "normal" }, { label: "Large", value: "large" }] }
+                      - { name: position, label: "Text position", widget: select, required: false, default: "left", options: [{ label: "Left", value: "left" }, { label: "Centre", value: "centre" }] }
+                      - { name: background, label: "Background", widget: select, required: false, default: "plain", options: [{ label: "Plain", value: "plain" }, { label: "Tinted", value: "tinted" }] }
+                      - { name: columns, label: "Columns (always one on a phone)", widget: select, required: false, default: "3", options: ["1", "2", "3"] }
+              - name: buttons
+                label: "Buttons on their own"
+                widget: object
+                summary: "Buttons"
+                fields:
+                  - { name: hidden, label: "Hide this section (keeps it here, takes it off the site)", widget: boolean, required: false, default: false }
+                  - name: buttons
+                    label: "Buttons"
+                    label_singular: "button"
+                    widget: list
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { name: label, label: "Words on the button", widget: string }
+                      - { name: page, label: "Goes to", widget: select, required: false, options: [{ label: "Further down this page", value: "#more" }, { label: "Your options", value: "/guides.html" }, { label: "Mentors", value: "/mentors.html" }, { label: "Schools", value: "/schools.html" }, { label: "Join", value: "/members.html" }, { label: "About", value: "/about.html" }, { label: "For businesses", value: "/businesses.html" }, { label: "Sign in", value: "/signin.html" }] }
+                      - { name: url, label: "Or a web address (used instead of the page above)", widget: string, required: false }
+                      - { name: style, label: "Style", widget: select, default: "main", options: [{ label: "Green button", value: "main" }, { label: "Plain link", value: "quiet" }] }
+                  - name: look
+                    label: "Look (size, position, background)"
+                    widget: object
+                    collapsed: true
+                    required: false
+                    fields:
+                      - { name: text_size, label: "Text size", widget: select, required: false, default: "normal", options: [{ label: "Small", value: "small" }, { label: "Normal", value: "normal" }, { label: "Large", value: "large" }] }
+                      - { name: position, label: "Text position", widget: select, required: false, default: "left", options: [{ label: "Left", value: "left" }, { label: "Centre", value: "centre" }] }
+                      - { name: background, label: "Background", widget: select, required: false, default: "plain", options: [{ label: "Plain", value: "plain" }, { label: "Tinted", value: "tinted" }] }
 
       # ---------------------------------------------------------------
       - name: schools
@@ -255,6 +393,25 @@ collections:
               - { name: body, label: "Paragraph", widget: text }
 
   # -------------------------------------------------------------------
+  - name: design
+    label: "Site design"
+    files:
+      - name: design
+        label: "Fonts, colours and spacing (whole site)"
+        file: "content/design.json"
+        format: json
+        fields:
+          - { name: theme, label: "Light or dark", widget: select, default: "auto", options: [{ label: "Follow the visitor's phone or computer", value: "auto" }, { label: "Always light", value: "light" }, { label: "Always dark", value: "dark" }] }
+          - { name: main_colour, label: "Main colour (standard is #0E9A63). Darkened for you where text needs it.", widget: color, allowInput: true, default: "#0E9A63" }
+          - { name: second_colour, label: "Second colour (standard is #C9731B)", widget: color, allowInput: true, default: "#C9731B" }
+          - { name: heading_font, label: "Heading font", widget: select, default: "source-serif", options: [{ label: "Source Serif (current headings)", value: "source-serif" }, { label: "Public Sans (current text)", value: "public-sans" }, { label: "Georgia", value: "georgia" }, { label: "Verdana", value: "verdana" }, { label: "The visitor's own system font", value: "system" }] }
+          - { name: body_font, label: "Text font", widget: select, default: "public-sans", options: [{ label: "Source Serif (current headings)", value: "source-serif" }, { label: "Public Sans (current text)", value: "public-sans" }, { label: "Georgia", value: "georgia" }, { label: "Verdana", value: "verdana" }, { label: "The visitor's own system font", value: "system" }] }
+          - { name: text_size, label: "Text size", widget: select, default: "normal", options: [{ label: "Small", value: "small" }, { label: "Normal", value: "normal" }, { label: "Large", value: "large" }, { label: "Largest", value: "largest" }] }
+          - { name: heading_size, label: "Heading size", widget: select, default: "normal", options: [{ label: "Small", value: "small" }, { label: "Normal", value: "normal" }, { label: "Large", value: "large" }, { label: "Largest", value: "largest" }] }
+          - { name: spacing, label: "Space between sections", widget: select, default: "normal", options: [{ label: "Tight", value: "tight" }, { label: "Normal", value: "normal" }, { label: "Roomy", value: "roomy" }] }
+          - { name: page_width, label: "Page width", widget: select, default: "normal", options: [{ label: "Narrow", value: "narrow" }, { label: "Normal", value: "normal" }, { label: "Wide", value: "wide" }] }
+          - { name: corners, label: "Corners", widget: select, default: "slight", options: [{ label: "Square", value: "square" }, { label: "Slightly rounded", value: "slight" }, { label: "Round", value: "round" }] }
+
   - name: sectors
     label: "Industry descriptions"
     files:

@@ -10,10 +10,16 @@ function page(message) {
 <body><p style="font-family:system-ui;padding:2rem">Signing you in…</p>
 <script>
 (function () {
-  var payload = ${JSON.stringify(message)};
+  var payload = ${JSON.stringify(message).replace(/</g, "\\u003c")};
+  // The payload carries a GitHub token that can change the whole site, so it
+  // only ever goes to our own pages. This used to answer whichever window
+  // asked, which meant any website that opened this popup could collect it.
+  var bare = window.location.host.replace(/^www\\./, "");
+  var ours = ["https://" + bare, "https://www." + bare, window.location.origin];
   function send(e) {
-    if (!window.opener) return;
-    window.opener.postMessage(payload, e && e.origin ? e.origin : "*");
+    if (!window.opener || e.source !== window.opener) return;
+    if (ours.indexOf(e.origin) === -1) return;
+    window.opener.postMessage(payload, e.origin);
   }
   window.addEventListener("message", send, false);
   if (window.opener) {

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Social Capital — Ireland</title>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/css/site.css?v=fa313a86">
+<link rel="stylesheet" href="/css/site.css?v=71b94e1b">
+<link rel="stylesheet" href="/css/design.css?v=2c7c8126">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
@@ -17,7 +18,7 @@
 <meta property="og:description" content="A directory of working people who agreed to answer questions from students and school leavers in Ireland about their job and how they got it.">
 <meta property="og:image" content="https://socialcapital.ie/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<!-- built-by-build.mjs 2026-10-29T17:08:15.966Z -->
+<!-- built-by-build.mjs 2026-12-31T21:58:32.113Z -->
 </head>
 <body>
 
@@ -33,87 +34,75 @@
   <a href="/signin.html" class="nav-cta nav-signin" data-page="signin">Sign in</a>
 </nav>
 
-<section class="hero hero--flush">
-  <h1 data-sc-text="hero.title">Somebody else&#39;s dad knows a solicitor</h1>
-  <p data-sc-text="hero.body">That&#39;s a big part of how it works. In college you&#39;ll meet some people that seem to know exactly what they want to do, and exactly what they need to do to achieve it. When you have &#39;social capital&#39; you have the intangible knowledge of what is required to get the job you want, including the contacts that help guide you through the application process and land that interview. This website gives you that network.</p>
+<!-- sections: written by build.mjs from content/index.json. Edit in the CMS. -->
+<section class="hero hero--flush is-plain">
+  <h1>Somebody else&#39;s dad knows a solicitor</h1>
+  <p>That&#39;s a big part of how it works. In college you&#39;ll meet some people that seem to know exactly what they want to do, and exactly what they need to do to achieve it. When you have &#39;social capital&#39; you have the intangible knowledge of what is required to get the job you want, including the contacts that help guide you through the application process and land that interview. This website gives you that network.</p>
   <div class="hero-actions">
-    <a href="#mentors" class="btn" data-sc-text="hero.cta_primary">Here to help</a>
-    <a href="schools.html" class="text-link">I teach. How do I get this?</a>
+    <a href="#more" class="btn">Here to help</a>
+    <a href="/schools.html" class="text-link">I teach. How do I get this?</a>
   </div>
 </section>
 
-<div class="value-strip" data-sc-list="values.items"><template data-sc-item>
-    <div class="value-item">
-      <h3>{{title}}</h3>
-      <p>{{body}}</p>
-    </div>
-  </template>
+<section class="sec-cards is-bare is-plain">
+  <div class="card-grid cols-3">
     <div class="value-item">
       <h3>A wide range of volunteers</h3>
       <p>From senior execs to junior staff, we&#39;ve got a contact at every level</p>
     </div>
-  
     <div class="value-item">
       <h3>Honest Opinions</h3>
       <p>Ask what it pays. Ask if they hate it. Ask what they&#39;d do differently. They&#39;re here to guide you</p>
     </div>
-  
     <div class="value-item">
       <h3>Learn the importance of industry knowledge</h3>
       <p>Who wants to commit to a 40 year career without knowing everything about it</p>
     </div>
   </div>
+</section>
 
-<section id="mentors">
-  <p class="section-tag" data-sc-text="teasers.tag">Breaking in is getting harder</p>
-  <h2 data-sc-text="teasers.title">The three most important industries for planning ahead</h2>
-  <p class="section-body" data-sc-text="teasers.body">These are the hardest fields to break into, knowing what to study, and how to prepare for them is vital to get a spot on a graduate programme.</p>
-  <div class="mentor-teaser-grid" data-sc-list="teasers.items"><template data-sc-item>
-      <div class="mentor-teaser">
-        <div class="mentor-teaser-avatar">{{marker}}</div>
-        <h4>{{name}}</h4>
-        <div class="role">{{role}}</div>
-        <blockquote>{{quote}}</blockquote>
-      </div>
-    </template>
-      <div class="mentor-teaser">
-        <div class="mentor-teaser-avatar">1.</div>
-        <h4>Finance</h4>
-        <div class="role">A wide range of roles</div>
-        <blockquote>Accountancy is the standard route post grad - Big4 training contract, but other areas are harder to break into, and require more planning. From Investment Banking to Quant Finance, some of the best paid roles are hidden behind multiple intra study internships and blocked off to those not at &#39;target&#39; schools and courses.</blockquote>
-      </div>
-    
-      <div class="mentor-teaser">
-        <div class="mentor-teaser-avatar">2.</div>
-        <h4>Law</h4>
-        <div class="role">Bookworms</div>
-        <blockquote>It&#39;s not just the college degree, you also need to complete 8 FE1 examinations. However the big firms hand out their trainee contracts before the FE1s are complete. Landing these opportunities requires preparedness</blockquote>
-      </div>
-    
-      <div class="mentor-teaser">
-        <div class="mentor-teaser-avatar">3.</div>
-        <h4>Marketing</h4>
-        <div class="role">AI is changing the field</div>
-        <blockquote>AI is already hitting the marketing job market hard. So breaking into the field requires not only a good grade, but also an awareness of how businesses are adapting and operating to it.</blockquote>
-      </div>
+<section class="sec-cards is-plain" id="more">
+  <p class="section-tag">Breaking in is getting harder</p>
+  <h2>The three most important industries for planning ahead</h2>
+  <div class="section-body"><p>These are the hardest fields to break into, knowing what to study, and how to prepare for them is vital to get a spot on a graduate programme.</p></div>
+  <div class="card-grid cols-3">
+    <div class="mentor-teaser">
+      <div class="mentor-teaser-avatar">1.</div>
+      <h3>Finance</h3>
+      <div class="role">A wide range of roles</div>
+      <div class="card-text is-quote"><p>Accountancy is the standard route post grad - Big4 training contract, but other areas are harder to break into, and require more planning. From Investment Banking to Quant Finance, some of the best paid roles are hidden behind multiple intra study internships and blocked off to those not at &#39;target&#39; schools and courses.</p></div>
     </div>
-  <p class="teaser-note" data-sc-text="teasers.note">We cover other industries too</p>
-</section>
-
-<section>
-  <p class="section-tag" data-sc-text="industries.tag">And the rest</p>
-  <h2 data-sc-text="industries.title">An insight into every other field</h2>
-  <p class="industries-line" data-sc-html="industries.body"><strong>Technology, healthcare, trades, media, education, engineering, public sector.</strong> We've got volunteers in every industry willing to talk to students and past pupils</p>
-</section>
-
-<div class="bottom-cta">
-  <h2 data-sc-text="cta.title">School Registration</h2>
-  <p data-sc-text="cta.body">Would you like access at your school? Share the webpage with your guidance counsellor or year head. Once the school is registered you can gain access to the network and start connecting with professionals across every industry</p>
-  <div class="cta-group">
-    <a href="schools.html" class="btn">Show my school how it works</a>
-    <a href="mentors.html" class="text-link">I have a job. Put me on the list.</a>
+    <div class="mentor-teaser">
+      <div class="mentor-teaser-avatar">2.</div>
+      <h3>Law</h3>
+      <div class="role">Bookworms</div>
+      <div class="card-text is-quote"><p>It&#39;s not just the college degree, you also need to complete 8 FE1 examinations. However the big firms hand out their trainee contracts before the FE1s are complete. Landing these opportunities requires preparedness</p></div>
+    </div>
+    <div class="mentor-teaser">
+      <div class="mentor-teaser-avatar">3.</div>
+      <h3>Marketing</h3>
+      <div class="role">AI is changing the field</div>
+      <div class="card-text is-quote"><p>AI is already hitting the marketing job market hard. So breaking into the field requires not only a good grade, but also an awareness of how businesses are adapting and operating to it.</p></div>
+    </div>
   </div>
-</div>
+  <p class="teaser-note">We cover other industries too</p>
+</section>
+
+<section class="sec-text is-plain">
+  <p class="section-tag">And the rest</p>
+  <h2>An insight into every other field</h2>
+  <div class="section-body"><p><strong>Technology, healthcare, trades, media, education, engineering, public sector.</strong> We&#39;ve got volunteers in every industry willing to talk to students and past pupils</p></div>
+</section>
+
+<section class="sec-text is-tinted">
+  <h2>School Registration</h2>
+  <div class="section-body"><p>Would you like access at your school? Share the webpage with your guidance counsellor or year head. Once the school is registered you can gain access to the network and start connecting with professionals across every industry</p></div>
+  <div class="cta-group">
+    <a href="/schools.html" class="btn">Show my school how it works</a>
+    <a href="/mentors.html" class="text-link">I have a job. Put me on the list.</a>
+  </div>
+</section>
+<!-- /sections -->
 
 <footer>
   <div>
@@ -130,8 +119,6 @@
   </div>
 </footer>
 
-<script src="js/content.js?v=0f93348e"></script>
-<script>SCContent.load("index");</script>
 <script src="js/nav.js?v=45b60334"></script>
 
 </body>

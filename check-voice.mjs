@@ -39,7 +39,8 @@ const GRADE_FLAG = 9;     // a little leeway before a paragraph is flagged
 
 // Keys that hold codes, links or dates rather than prose.
 const SKIP_KEYS = new Set(["slug", "url", "href", "checked", "marker", "places",
-  "attribution", "value", "duration", "cost"]);
+  "attribution", "value", "duration", "cost", "type", "page", "style", "look",
+  "card_style", "icon", "image"]);
 
 // ---------------------------------------------------------------------------
 // The word lists. Each entry: pattern, and what to do about it.
@@ -402,7 +403,7 @@ const tty = process.stdout.isTTY;
 const c = (code, s) => (tty ? `\x1b[${code}m${s}\x1b[0m` : s);
 
 const pages = [
-  ...readdirSync("content").filter((f) => f.endsWith(".json")).map((f) => [f.slice(0, -5), "json"]),
+  ...readdirSync("content").filter((f) => f.endsWith(".json") && f !== "design.json").map((f) => [f.slice(0, -5), "json"]),
   ...readdirSync("content/pages").filter((f) => f.endsWith(".md")).map((f) => [f.slice(0, -3), "md"]),
 ].filter(([n]) => !filter || n.includes(filter) || pageLabel(n).toLowerCase().includes(filter));
 

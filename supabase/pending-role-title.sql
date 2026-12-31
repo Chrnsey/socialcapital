@@ -6,7 +6,8 @@
 -- form is pre-filled - still editable, because people describe their own job
 -- in ways that do not always read well on a card.
 --
--- Safe to run twice. Run it in the Supabase SQL editor.
+-- DO NOT RUN THIS AGAIN. Its version of the signup queue leaves out the photo.
+-- january-2027-fixes.sql replaces it and adds role_title itself.
 -- ===========================================================================
 
 begin;

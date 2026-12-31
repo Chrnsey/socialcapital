@@ -1,0 +1,12 @@
+{
+  "theme": "auto",
+  "main_colour": "#0E9A63",
+  "second_colour": "#C9731B",
+  "heading_font": "source-serif",
+  "body_font": "public-sans",
+  "text_size": "normal",
+  "heading_size": "normal",
+  "spacing": "normal",
+  "page_width": "normal",
+  "corners": "slight"
+}

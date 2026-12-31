@@ -3,7 +3,7 @@
 //
 // Same passwordless approach as the school login. The gate is the same shape
 // too: Supabase will email a link to anyone who asks, so the real check is
-// in the database - the alumni table decides whether you see anything.
+// in the database - the members table decides whether you see anything.
 //
 // Difference from schools: an alumnus is an adult, so where a mentor has
 // agreed to it they get the mentor's own contact details and take it from
@@ -74,14 +74,26 @@
         if (!session) return;
 
         window.SC.client.rpc("is_approved_member").then(function (check) {
-          if (check.error || check.data !== true) {
+          // A failed check says nothing about who this is. Keep them signed in.
+          if (check.error) {
+            showScreen("login");
+            setLoginStatus("Couldn't load this just now. Please refresh.", "error");
+            return;
+          }
+
+          if (check.data !== true) {
+            window.SC.role().then(function (role) {
+              // A school or an admin looking at the Join page: leave them be.
+              if (role) return;
+
             window.SC.client.auth.signOut();
             showScreen("login");
             setLoginStatus(
-              "That email isn't registered. Sign up with your school code first — " +
+              "That email isn't registered. Sign up with your invitation code first — " +
               "or if you already did, use the same address you used then.",
               "error"
             );
+            });
             return;
           }
 
@@ -89,7 +101,7 @@
           window.SC.viewer = "member";
 
           window.SC.client
-            .from("alumni")
+            .from("members")
             .select("email")
             .limit(1)
             .then(function (r) {

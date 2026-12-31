@@ -6,7 +6,8 @@
 <title>Social Capital — College, trades and apprenticeships in Ireland</title>
 <meta name="description" content="How to get into work and education in Ireland. Apprenticeships, PLCs, college, studying in Europe, and the grants nobody tells you about.">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/css/site.css?v=fa313a86">
+<link rel="stylesheet" href="/css/site.css?v=71b94e1b">
+<link rel="stylesheet" href="/css/design.css?v=2c7c8126">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
@@ -135,7 +136,7 @@
       </g>
 
       <g class="rm-label" text-anchor="middle">
-        <text x="430" y="76" class="rm-label-big">Leaving Cert</text>
+        <text x="430" y="76" class="rm-label-big rm-on-dark">Leaving Cert</text>
         <text x="100" y="176">PLC or QQI</text>
         <text x="230" y="176">College (CAO)</text>
         <text x="360" y="176">Study abroad</text>
@@ -148,11 +149,70 @@
         <text x="195" y="394" class="rm-label-note">+ one year</text>
         <text x="440" y="466" class="rm-label-big">Master&#8217;s &#183; level 9</text>
         <text x="390" y="502" class="rm-label-note">optional</text>
-        <text x="420" y="606" class="rm-label-big">Working</text>
+        <text x="420" y="606" class="rm-label-big rm-on-dark">Working</text>
         <text x="14" y="644" text-anchor="start" class="rm-label-note">back to study, later</text>
       </g>
     </svg>
   </div>
+
+  <!-- The same map for a phone, where the wide one had to be dragged sideways
+       and hid half the routes. Same boxes, same words, same order, redrawn in
+       two staggered rows so the labels fit. Change one, change both. -->
+  <svg viewBox="0 0 364 540" class="route-map-phone" role="img" aria-label="Routes after the Leaving Certificate">
+      <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M182 54 C 182 88, 50 70, 50 108 L 50 112" stroke="var(--route-2)"/>
+        <path d="M182 54 C 182 88, 103 70, 103 108 L 103 186" stroke="var(--route-1)"/>
+        <path d="M182 54 C 182 88, 156 70, 156 108 L 156 112" stroke="var(--route-1)"/>
+        <path d="M182 54 C 182 88, 209 70, 209 108 L 209 186" stroke="var(--route-3)"/>
+        <path d="M182 54 C 182 88, 262 70, 262 108 L 262 112" stroke="var(--route-3)"/>
+        <path d="M182 54 C 182 88, 315 70, 315 108 L 315 186" stroke="var(--route-4)"/>
+        <path d="M50 156 L 50 290" stroke="var(--route-2)"/>
+        <path d="M50 156 L 50 236 C 50 268, 124 250, 124 290" stroke="var(--route-2)"/>
+        <path d="M103 230 C 103 262, 142 254, 142 290" stroke="var(--route-1)"/>
+        <path d="M156 156 L 156 230 C 156 256, 160 256, 160 290" stroke="var(--route-1)"/>
+        <path d="M209 230 C 209 256, 232 256, 232 290" stroke="var(--route-3)"/>
+        <path d="M262 156 L 262 230 C 262 256, 256 256, 256 290" stroke="var(--route-3)"/>
+        <path d="M92 312 L 106 312" stroke="var(--route-2)"/>
+        <path d="M174 334 L 174 374" stroke="var(--route-1)"/>
+        <path d="M50 334 L 50 470" stroke="var(--route-2)"/>
+        <path d="M126 334 L 126 470" stroke="var(--route-1)"/>
+        <path d="M190 418 L 190 470" stroke="var(--route-1)"/>
+        <path d="M272 334 L 272 470" stroke="var(--route-3)"/>
+        <path d="M315 230 L 315 470" stroke="var(--route-4)"/>
+        <path d="M12 490 C 3 490, 3 480, 3 466 L 3 324 C 3 314, 5 312, 10 312" stroke="var(--route-5)" stroke-dasharray="1 9"/>
+      </g>
+      <g class="rm-boxes">
+        <rect x="112" y="12" width="140" height="42" rx="8" class="rm-box rm-start"/>
+        <rect x="3" y="112" width="94" height="44" rx="8" class="rm-box rm-r2"/>
+        <rect x="56" y="186" width="94" height="44" rx="8" class="rm-box rm-r1"/>
+        <rect x="109" y="112" width="94" height="44" rx="8" class="rm-box rm-r1"/>
+        <rect x="162" y="186" width="94" height="44" rx="8" class="rm-box rm-r3"/>
+        <rect x="215" y="112" width="94" height="44" rx="8" class="rm-box rm-r3"/>
+        <rect x="268" y="186" width="94" height="44" rx="8" class="rm-box rm-r4"/>
+        <rect x="10" y="290" width="82" height="44" rx="8" class="rm-box rm-hub rm-r2"/>
+        <rect x="106" y="290" width="84" height="44" rx="8" class="rm-box rm-hub rm-r1"/>
+        <rect x="202" y="290" width="84" height="44" rx="8" class="rm-box rm-hub rm-r3"/>
+        <rect x="152" y="374" width="92" height="44" rx="8" class="rm-box rm-optional rm-r1"/>
+        <rect x="12" y="470" width="340" height="40" rx="8" class="rm-box rm-end"/>
+      </g>
+      <g class="rm-label" text-anchor="middle">
+        <text x="182" y="39" class="rm-label-big rm-on-dark">Leaving Cert</text>
+        <text x="50" y="139">PLC or QQI</text>
+        <text x="103" y="205">College<tspan x="103" dy="15">(CAO)</tspan></text>
+        <text x="156" y="131">Study<tspan x="156" dy="15">abroad</tspan></text>
+        <text x="209" y="213">Apprenticeship</text>
+        <text x="262" y="139">Traineeship</text>
+        <text x="315" y="205">Straight<tspan x="315" dy="15">to work</tspan></text>
+        <text x="51" y="309" class="rm-label-big">Level 7<tspan x="51" dy="15">degree</tspan></text>
+        <text x="148" y="309" class="rm-label-big">Level 8<tspan x="148" dy="15">degree</tspan></text>
+        <text x="244" y="309" class="rm-label-big">Qualified<tspan x="244" dy="15">trade</tspan></text>
+        <text x="198" y="393" class="rm-label-big">Master&#8217;s<tspan x="198" dy="15">level 9</tspan></text>
+        <text x="88" y="352" class="rm-label-note">+ one year</text>
+        <text x="222" y="434" class="rm-label-note">optional</text>
+        <text x="182" y="496" class="rm-label-big rm-on-dark">Working</text>
+        <text x="12" y="530" text-anchor="start" class="rm-label-note">back to study, later</text>
+      </g>
+  </svg>
 
   <div class="route-map-words">
     <p><strong>A PLC or QQI course</strong> is level 5 or 6. The usual way on is
@@ -189,7 +249,7 @@
   </div>
 </footer>
 <script src="js/icons.js?v=01cc5f4c"></script>
-<script src="js/guides.js?v=3f7d1e37"></script>
+<script src="js/guides.js?v=1d23c256"></script>
 <script src="js/nav.js?v=45b60334"></script>
 </body>
 </html>

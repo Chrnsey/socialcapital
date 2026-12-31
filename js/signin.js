@@ -103,35 +103,26 @@
 
         show("signinChecking");
 
-        // Admins first. This page was built before the admin page existed and
-        // for a while did not know about them at all, so Jack - who is in the
-        // admins table but is neither a school nor a member - was told his own
-        // address was not recognised.
-        window.SC.client.rpc("is_admin").then(function (admin) {
-          if (!admin.error && admin.data === true) {
-            window.location.replace("admin-mentors.html");
+        // SC.role asks about admins first, then schools, then members. This
+        // page once did not know about admins at all, so Jack was told his
+        // own address was not recognised.
+        window.SC.role().then(function (role) {
+          var home = { admin: "admin-mentors.html", school: "schools.html", member: "members.html" }[role];
+          if (home) { window.location.replace(home); return; }
+
+          // The question went unanswered - a dropped connection, usually.
+          // They may well be registered, so keep them signed in.
+          if (role === "unknown") {
+            show("signinForm");
+            setStatus("Couldn't load this just now. Please refresh.", "error");
             return;
           }
 
-        window.SC.client.rpc("is_approved_school").then(function (school) {
-          if (!school.error && school.data === true) {
-            window.location.replace("schools.html");
-            return;
-          }
-
-          window.SC.client.rpc("is_approved_member").then(function (alumnus) {
-            if (!alumnus.error && alumnus.data === true) {
-              window.location.replace("members.html");
-              return;
-            }
-
-            // Signed in, but on neither list. Drop the session so a stale
-            // one cannot sit around, and explain.
-            window.SC.client.auth.signOut();
-            show("signinUnknown");
-            history.replaceState(null, "", window.location.pathname);
-          });
-        });
+          // Signed in, but on no list. Drop the session so a stale one
+          // cannot sit around, and explain.
+          window.SC.client.auth.signOut();
+          show("signinUnknown");
+          history.replaceState(null, "", window.location.pathname);
         });
       });
     }

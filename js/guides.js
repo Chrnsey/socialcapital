@@ -88,6 +88,11 @@
     var host = document.getElementById("guideDetail");
     if (!host) return;
 
+    // build.mjs has already written this guide into the page. Drawing it a
+    // second time here is how a deleted guide's page used to turn itself into
+    // "Not found", and how dead "Read next" links came back.
+    if (host.querySelector("h1")) return;
+
     var t = target();
     if (!t.section || !t.slug) {
       host.innerHTML = "<h1>Not found</h1><p><a href=\"/guides.html\">See all guides</a>.</p>";
