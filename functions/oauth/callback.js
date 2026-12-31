@@ -16,18 +16,39 @@ function page(message) {
   // asked, which meant any website that opened this popup could collect it.
   var bare = window.location.host.replace(/^www\\./, "");
   var ours = ["https://" + bare, "https://www." + bare, window.location.origin];
+  var done = false;
+  var stranger = "";
+  function say(text) {
+    document.body.innerHTML = "<p style='font-family:system-ui;padding:2rem;max-width:34rem'></p>";
+    document.body.firstChild.textContent = text;
+  }
   function send(e) {
-    if (!window.opener || e.source !== window.opener) return;
-    if (ours.indexOf(e.origin) === -1) return;
+    if (e.data !== "authorizing:github" || !window.opener) return;
+    if (ours.indexOf(e.origin) === -1) { stranger = e.origin; return; }
+    done = true;
     window.opener.postMessage(payload, e.origin);
   }
   window.addEventListener("message", send, false);
-  if (window.opener) {
-    window.opener.postMessage("authorizing:github", "*");
-  } else {
-    document.body.innerHTML =
-      "<p style='font-family:system-ui;padding:2rem'>Open the CMS at /admin/ and sign in from there.</p>";
+
+  if (!window.opener) {
+    say("Open the CMS at https://" + bare + "/admin/ and sign in from there.");
+    return;
   }
+
+  // Knock until the CMS answers. If it never does, say so: this page used to
+  // sit on "Signing you in" for good, with nothing to go on.
+  var knocks = 0;
+  (function knock() {
+    if (done) return;
+    if (knocks++ < 10) {
+      window.opener.postMessage("authorizing:github", "*");
+      setTimeout(knock, 800);
+      return;
+    }
+    say(stranger
+      ? "You opened the CMS at " + stranger + ". Close this window and use https://" + bare + "/admin/ instead."
+      : "The CMS window didn't answer. Close this window, refresh https://" + bare + "/admin/ and sign in again.");
+  })();
 })();
 </script></body></html>`,
     { headers: { "content-type": "text/html; charset=utf-8", "Cache-Control": "no-store" } }
