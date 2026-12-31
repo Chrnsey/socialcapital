@@ -1,58 +1,133 @@
 {
-  "hero": {
-    "title": "Somebody else's dad knows a solicitor",
-    "body": "That's a big part of how it works. In college you'll meet some people that seem to know exactly what they want to do, and exactly what they need to do to achieve it. When you have 'social capital' you have the intangible knowledge of what is required to get the job you want, including the contacts that help guide you through the application process and land that interview. This website gives you that network.",
-    "cta_primary": "Here to help"
-  },
-  "values": {
-    "items": [
-      {
-        "title": "A wide range of volunteers",
-        "body": "From senior execs to junior staff, we've got a contact at every level"
-      },
-      {
-        "title": "Honest Opinions",
-        "body": "Ask what it pays. Ask if they hate it. Ask what they'd do differently. They're here to guide you"
-      },
-      {
-        "title": "Learn the importance of industry knowledge",
-        "body": "Who wants to commit to a 40 year career without knowing everything about it"
+  "sections": [
+    {
+      "type": "opening",
+      "hidden": false,
+      "kicker": "",
+      "title": "Somebody else's dad knows a solicitor",
+      "body": "That's a big part of how it works. In college you'll meet some people that seem to know exactly what they want to do, and exactly what they need to do to achieve it. When you have 'social capital' you have the intangible knowledge of what is required to get the job you want, including the contacts that help guide you through the application process and land that interview. This website gives you that network.",
+      "buttons": [
+        {
+          "label": "Here to help",
+          "page": "#more",
+          "url": "",
+          "style": "main"
+        },
+        {
+          "label": "I teach. How do I get this?",
+          "page": "/schools.html",
+          "url": "",
+          "style": "quiet"
+        }
+      ],
+      "look": {
+        "text_size": "normal",
+        "position": "left",
+        "background": "plain"
       }
-    ]
-  },
-  "teasers": {
-    "tag": "Breaking in is getting harder",
-    "title": "The three most important industries for planning ahead",
-    "body": "These are the hardest fields to break into, knowing what to study, and how to prepare for them is vital to get a spot on a graduate programme.",
-    "note": "We cover other industries too",
-    "items": [
-      {
-        "marker": "1.",
-        "name": "Finance",
-        "role": "A wide range of roles",
-        "quote": "Accountancy is the standard route post grad - Big4 training contract, but other areas are harder to break into, and require more planning. From Investment Banking to Quant Finance, some of the best paid roles are hidden behind multiple intra study internships and blocked off to those not at 'target' schools and courses."
-      },
-      {
-        "marker": "2.",
-        "name": "Law",
-        "role": "Bookworms",
-        "quote": "It's not just the college degree, you also need to complete 8 FE1 examinations. However the big firms hand out their trainee contracts before the FE1s are complete. Landing these opportunities requires preparedness"
-      },
-      {
-        "marker": "3.",
-        "name": "Marketing",
-        "role": "AI is changing the field",
-        "quote": "AI is already hitting the marketing job market hard. So breaking into the field requires not only a good grade, but also an awareness of how businesses are adapting and operating to it."
+    },
+    {
+      "type": "cards",
+      "hidden": false,
+      "tag": "",
+      "title": "",
+      "body": "",
+      "card_style": "plain",
+      "items": [
+        {
+          "title": "A wide range of volunteers",
+          "body": "From senior execs to junior staff, we've got a contact at every level"
+        },
+        {
+          "title": "Honest Opinions",
+          "body": "Ask what it pays. Ask if they hate it. Ask what they'd do differently. They're here to guide you"
+        },
+        {
+          "title": "Learn the importance of industry knowledge",
+          "body": "Who wants to commit to a 40 year career without knowing everything about it"
+        }
+      ],
+      "note": "",
+      "look": {
+        "text_size": "normal",
+        "position": "left",
+        "background": "plain",
+        "columns": "3"
       }
-    ]
-  },
-  "industries": {
-    "tag": "And the rest",
-    "title": "An insight into every other field",
-    "body": "<strong>Technology, healthcare, trades, media, education, engineering, public sector.</strong> We've got volunteers in every industry willing to talk to students and past pupils"
-  },
-  "cta": {
-    "title": "School Registration",
-    "body": "Would you like access at your school? Share the webpage with your guidance counsellor or year head. Once the school is registered you can gain access to the network and start connecting with professionals across every industry"
-  }
+    },
+    {
+      "type": "cards",
+      "hidden": false,
+      "tag": "Breaking in is getting harder",
+      "title": "The three most important industries for planning ahead",
+      "body": "These are the hardest fields to break into, knowing what to study, and how to prepare for them is vital to get a spot on a graduate programme.",
+      "card_style": "quotes",
+      "items": [
+        {
+          "marker": "1.",
+          "title": "Finance",
+          "subtitle": "A wide range of roles",
+          "body": "Accountancy is the standard route post grad - Big4 training contract, but other areas are harder to break into, and require more planning. From Investment Banking to Quant Finance, some of the best paid roles are hidden behind multiple intra study internships and blocked off to those not at 'target' schools and courses."
+        },
+        {
+          "marker": "2.",
+          "title": "Law",
+          "subtitle": "Bookworms",
+          "body": "It's not just the college degree, you also need to complete 8 FE1 examinations. However the big firms hand out their trainee contracts before the FE1s are complete. Landing these opportunities requires preparedness"
+        },
+        {
+          "marker": "3.",
+          "title": "Marketing",
+          "subtitle": "AI is changing the field",
+          "body": "AI is already hitting the marketing job market hard. So breaking into the field requires not only a good grade, but also an awareness of how businesses are adapting and operating to it."
+        }
+      ],
+      "note": "We cover other industries too",
+      "look": {
+        "text_size": "normal",
+        "position": "left",
+        "background": "plain",
+        "columns": "3"
+      }
+    },
+    {
+      "type": "text",
+      "hidden": false,
+      "tag": "And the rest",
+      "title": "An insight into every other field",
+      "body": "**Technology, healthcare, trades, media, education, engineering, public sector.** We've got volunteers in every industry willing to talk to students and past pupils",
+      "buttons": [],
+      "look": {
+        "text_size": "normal",
+        "position": "left",
+        "background": "plain"
+      }
+    },
+    {
+      "type": "text",
+      "hidden": false,
+      "tag": "",
+      "title": "School Registration",
+      "body": "Would you like access at your school? Share the webpage with your guidance counsellor or year head. Once the school is registered you can gain access to the network and start connecting with professionals across every industry",
+      "buttons": [
+        {
+          "label": "Show my school how it works",
+          "page": "/schools.html",
+          "url": "",
+          "style": "main"
+        },
+        {
+          "label": "I have a job. Put me on the list.",
+          "page": "/mentors.html",
+          "url": "",
+          "style": "quiet"
+        }
+      ],
+      "look": {
+        "text_size": "normal",
+        "position": "left",
+        "background": "tinted"
+      }
+    }
+  ]
 }
